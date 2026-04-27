@@ -1,0 +1,10 @@
+# 将 example.com 改为你的域名并解析到本机；需开放 80/443 以便自动 HTTPS
+# 本地仅 HTTP 联调可改为第一行写 :80 { ... }
+example.com {
+	encode gzip zstd
+	reverse_proxy app:3000
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}

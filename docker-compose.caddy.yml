@@ -1,0 +1,19 @@
+# 可选：在前面 docker-compose 已启动 app/postgres/redis 的前提下，用 Caddy 终止 TLS
+# 用法: SITE_ADDRESS=你的域名 docker compose -f docker-compose.yml -f docker-compose.caddy.yml up -d
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
+  caddy_config:

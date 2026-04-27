@@ -1,0 +1,43 @@
+# Vercel Release Runbook
+
+## 1) Preflight
+
+```bash
+npm ci
+npm run typecheck
+npm run env:check:vercel
+```
+
+If env check fails, fill missing values in Vercel Project Settings first.
+
+## 2) Preview deployment
+
+1. Push branch to remote.
+2. Open Vercel Preview URL.
+3. Execute smoke checklist:
+   - `/` renders and 3D scene is interactive
+   - `/admin/login` loads
+   - Pattern upload and replacement succeed
+   - Pattern switch does not break texture loading
+
+## 3) Production deployment
+
+- Merge to production branch (or promote from Preview).
+- Vercel runs:
+  - `npm run build:vercel`
+  - `prisma migrate deploy`
+  - `next build`
+
+## 4) Rollback
+
+1. In Vercel dashboard, select the previous healthy deployment.
+2. Promote previous deployment to Production.
+3. Keep current env set unchanged unless incident is env related.
+
+## 5) First 24h monitoring
+
+- 5xx rate and function failures
+- Login success rate
+- Upload success rate
+- Median response time of `/api/*`
+- Mobile interaction smoothness on homepage

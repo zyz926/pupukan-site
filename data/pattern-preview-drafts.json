@@ -1,0 +1,22 @@
+{
+  "0f8c8a8baab9c965": {
+    "id": "0f8c8a8baab9c965",
+    "createdAt": "2026-04-08T12:36:43.853Z",
+    "productId": "cmno5qlri0001f9tkg3wmj19e",
+    "name": "紫色",
+    "priceCents": 10000,
+    "sourceImageUrl": "/uploads/fb12248f1b570a4d_source.webp",
+    "tileImageUrl": "/uploads/fb12248f1b570a4d_tile.webp",
+    "layoutImageUrl": "/uploads/fb12248f1b570a4d_layout.webp"
+  },
+  "bf232c25af3536b5": {
+    "id": "bf232c25af3536b5",
+    "createdAt": "2026-04-08T12:37:23.692Z",
+    "productId": "cmno5qlri0001f9tkg3wmj19e",
+    "name": "紫色",
+    "priceCents": 10000,
+    "sourceImageUrl": "/uploads/eab09064c59e4a95_source.webp",
+    "tileImageUrl": "/uploads/eab09064c59e4a95_tile.webp",
+    "layoutImageUrl": "/uploads/eab09064c59e4a95_layout.webp"
+  }
+}

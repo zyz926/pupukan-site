@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  role         String   @default("CUSTOMER")
+  /// 微信 JSAPI 支付所需 openid（需通过公众号或小程序 OAuth 写入）
+  wechatOpenid String?
+  /// 服务号网页授权 snsapi_userinfo 拉取的昵称
+  wechatNickname String?
+  /// 服务号网页授权头像 URL
+  wechatAvatarUrl String?
+  createdAt    DateTime @default(now())
+  orders       Order[]
+  supportMessages SupportMessage[]
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  basePriceCents Int
+  published   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  patterns    Pattern[]
+  skus        Sku[]
+}
+
+model Pattern {
+  id         String          @id @default(cuid())
+  productId  String
+  product    Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name       String
+  imageUrl   String
+  thumbUrl   String?
+  realImageUrl String?
+  sortOrder  Int             @default(0)
+  createdAt  DateTime        @default(now())
+  skus       Sku[]
+  events     PatternEvent[]
+  renderMeta PatternRenderMeta?
+}
+
+model PatternRenderMeta {
+  patternId     String  @id
+  pattern       Pattern @relation(fields: [patternId], references: [id], onDelete: Cascade)
+  scale         Float   @default(1)
+  offsetX       Float   @default(0)
+  offsetY       Float   @default(0)
+  rotationDeg   Float   @default(0)
+  tileMode      String  @default("cover")
+  quiltStrength String  @default("medium")
+  tileImageUrl  String?
+  layoutImageUrl String?
+  realImageUrl  String?
+}
+
+model PatternPhotoCandidate {
+  id                 String   @id
+  createdAt          DateTime @default(now())
+  productId          String
+  name               String
+  priceCents         Int
+  sourceImageUrl     String
+  tileImageUrl       String
+  layoutImageUrl     String
+  previewImageUrl    String?
+  scale              Float
+  offsetX            Float
+  offsetY            Float
+  rotationDeg        Float
+  mode               String
+  cropX              Float
+  cropY              Float
+  cropW              Float
+  cropH              Float
+  publishedPatternId String?
+}
+
+model Sku {
+  id        String      @id @default(cuid())
+  productId String
+  product   Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  patternId String
+  pattern   Pattern     @relation(fields: [patternId], references: [id], onDelete: Cascade)
+  priceCents Int
+  stock     Int         @default(0)
+  /// 库存低于等于该值时在后台标红预警
+  stockAlertThreshold Int @default(10)
+  orderItems OrderItem[]
+
+  @@unique([productId, patternId])
+}
+
+model SupportMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body      String
+  fromAdmin Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id               String      @id @default(cuid())
+  userId           String?
+  user             User?       @relation(fields: [userId], references: [id])
+  guestEmail       String?
+  status           String   @default("PENDING_PAYMENT")
+  totalAmountCents Int
+  shippingAddr     String
+  shippingName     String
+  phone            String?
+  note             String?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  items            OrderItem[]
+  payment          Payment?
+}
+
+model OrderItem {
+  id         String @id @default(cuid())
+  orderId    String
+  order      Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  skuId      String
+  sku        Sku    @relation(fields: [skuId], references: [id])
+  quantity   Int
+  priceCents Int
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  orderId        String        @unique
+  order          Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  provider       String
+  /// 预支付会话标识 prepay_id 等
+  externalId     String?
+  /// 微信支付 transaction_id
+  providerOrderNo String?
+  /// 微信商户单号 out_trade_no（≤32；可能与 orderId 不同）
+  wechatOutTradeNo String?     @unique
+  amountCents    Int
+  status         String   @default("PENDING")
+  paidAt         DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model PageView {
+  id         String   @id @default(cuid())
+  path       String
+  visitorId  String?
+  createdAt  DateTime @default(now())
+}
+
+model PatternEvent {
+  id         String   @id @default(cuid())
+  patternId  String
+  pattern    Pattern  @relation(fields: [patternId], references: [id], onDelete: Cascade)
+  type       String
+  visitorId  String?
+  createdAt  DateTime @default(now())
+}

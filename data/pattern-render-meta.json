@@ -1,0 +1,509 @@
+{
+  "cmnoeh0j80013pmnbmsthh4f0": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover"
+  },
+  "cmnoem68z001hpmnbhvltx3ty": {
+    "scale": 1.4,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover"
+  },
+  "cmnoemsp7001opmnb19gur8si": {
+    "scale": 0.8,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover"
+  },
+  "cmnof0nm0001wpmnbndozoeug": {
+    "scale": 1,
+    "offsetX": 2,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "tileImageUrl": "/uploads/ee2f21fa67adf5ba_tile.webp",
+    "layoutImageUrl": "/uploads/ee2f21fa67adf5ba_layout.webp"
+  },
+  "cmnof1zjw0022pmnbjp3pjv12": {
+    "scale": 1,
+    "offsetX": 3,
+    "offsetY": 4,
+    "rotationDeg": 6,
+    "tileMode": "layout",
+    "tileImageUrl": "/uploads/26f65d525e46ffe6_tile.webp",
+    "layoutImageUrl": "/uploads/26f65d525e46ffe6_layout.webp"
+  },
+  "cmnoggk3n002vpmnbbas8cxkv": {
+    "scale": 2,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmnogkxox003hpmnbwfthhbsa": {
+    "scale": 0.4,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmnoh457c003lpmnbovgw2k9s": {
+    "scale": 0.4,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmnohnqix003spmnb26a12n7h": {
+    "scale": 1.95,
+    "offsetX": 1.3000000000000005,
+    "offsetY": -0.05000000000000002,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "quiltStrength": "medium",
+    "tileImageUrl": "/uploads/0dd9ba6c2d50036a_tile.webp",
+    "layoutImageUrl": "/uploads/0dd9ba6c2d50036a_layout.webp",
+    "realImageUrl": "/uploads/2a7153d7153ec724.webp"
+  },
+  "cmnohvydl004epmnbpc1vebgw": {
+    "scale": 1.95,
+    "offsetX": -0.1,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "quiltStrength": "medium",
+    "tileImageUrl": "/uploads/afbbb0162f2923ca_tile.webp",
+    "layoutImageUrl": "/uploads/afbbb0162f2923ca_layout.webp",
+    "realImageUrl": "/uploads/f394e3b013074a63.webp"
+  },
+  "cmnojazee0056pmnbmb73g9gu": {
+    "scale": 1.95,
+    "offsetX": 0,
+    "offsetY": -0.05,
+    "rotationDeg": -88,
+    "tileMode": "tile",
+    "quiltStrength": "strong",
+    "tileImageUrl": "/uploads/eea7533ce0990562_tile.webp",
+    "layoutImageUrl": "/uploads/eea7533ce0990562_layout.webp",
+    "realImageUrl": "/uploads/89c7a78a81d72adf.webp"
+  },
+  "cmno7gbo0000311ddfv1ki5es": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmno7gbo5000711ddpv9kvpl1": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmno7gboa000b11ddfbii5q5x": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmnq1wo6e000np7qwzqyqstzu": {
+    "scale": 1.45,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "quiltStrength": "medium",
+    "tileImageUrl": "/uploads/ebfcd0a8a3934835_tile.webp",
+    "layoutImageUrl": "/uploads/ebfcd0a8a3934835_layout.webp",
+    "realImageUrl": "/uploads/ebfcd0a8a3934835_source.webp"
+  },
+  "cmnq2a218001gp7qwzsn8hf3d": {
+    "scale": 1.45,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "quiltStrength": "medium",
+    "tileImageUrl": "/uploads/724658bc2f2535df_tile.webp",
+    "layoutImageUrl": "/uploads/724658bc2f2535df_layout.webp",
+    "realImageUrl": "/uploads/724658bc2f2535df_source.webp"
+  },
+  "cmo4h42ni0004exz4bvzgg5tj": {
+    "scale": 1.75,
+    "offsetX": 0.2,
+    "offsetY": -0.10000000000000002,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "quiltStrength": "strong",
+    "tileImageUrl": "/uploads/acd4b15b62b37272_tile.webp",
+    "layoutImageUrl": "/uploads/acd4b15b62b37272_layout.webp",
+    "realImageUrl": "/uploads/acd4b15b62b37272_source.webp"
+  },
+  "cmo4hoblj000wexz46vbbzeuc": {
+    "scale": 1.15,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "quiltStrength": "medium",
+    "tileImageUrl": "/uploads/3c294fd79cb5d518_tile.webp",
+    "layoutImageUrl": "/uploads/3c294fd79cb5d518_layout.webp",
+    "realImageUrl": "/uploads/3c294fd79cb5d518_source.webp"
+  },
+  "cmo4hpmh70013exz48glekzd7": {
+    "scale": 1.45,
+    "offsetX": -0.1,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "quiltStrength": "medium",
+    "tileImageUrl": "/uploads/a9fea68865fb0375_tile.webp",
+    "layoutImageUrl": "/uploads/a9fea68865fb0375_layout.webp",
+    "realImageUrl": "/uploads/a9fea68865fb0375_source.webp"
+  },
+  "cmo4ih1ct0021exz4uxfhfevw": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipc3x0008op0teimajipz": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipcw3000cop0tzm10x0kz": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipcxg000gop0tqrv4r8hk": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iph3l000kop0tioo1hejv": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iphw9000oop0trcjn7mas": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iphx9000sop0t375rwgtn": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipm3m000wop0tl7i79riu": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipmvo0010op0t4n6ewldv": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipmwu0014op0tuq2dnqpd": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipqz10018op0tpep32iq9": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipri4001cop0totmxwhus": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipriy001gop0to9d9jp8j": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipuec001kop0t42x3x4j5": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipv5u001oop0t8fp106p4": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipv72001sop0tb7ryfsrc": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipzdw001wop0tciqtk7ut": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipzyt0020op0tukifm7h1": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4ipzzs0024op0tm0u7092c": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iq2uq0028op0t5h1h7zyt": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iq3eq002cop0tsp8qg090": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iq3fk002gop0tw58f9rvh": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iq6ch002kop0t6k2kwora": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iq6wl002oop0tbuwhv2z1": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iq6xi002sop0tahoai36c": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iq9wh002wop0tnq8ye6bw": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iqafr0030op0tl6bjkgix": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iqagm0034op0tanghdczg": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iqd9s0038op0tmrlxps7v": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iqdt4003cop0tmxy94lui": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iqdty003gop0t2kt3a5vx": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iqgmr003kop0tg5jp6k8u": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iqh6g003oop0t8ch78rwi": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4iqh7c003sop0tz6qnoiuz": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium"
+  },
+  "cmo4irh9f003wop0thjjlv0ft": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium",
+    "realImageUrl": "/uploads/5042ee6c903038a6_13420124318041338.jpeg.webp"
+  },
+  "cmo4irlha0040op0tdx40m3w7": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium",
+    "realImageUrl": "/uploads/bd30a4dca596d173__20260407232040.jpg.webp"
+  },
+  "cmo4irmat0044op0tafv8yayy": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "cover",
+    "quiltStrength": "medium",
+    "realImageUrl": "/uploads/d7e232f37e49dc17__20260407184447.jpg.webp"
+  },
+  "cmo4ivzgi004pop0the6qph0l": {
+    "scale": 1.45,
+    "offsetX": -0.1,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "quiltStrength": "medium",
+    "tileImageUrl": "/uploads/88a6ad7177014d61_tile.webp",
+    "layoutImageUrl": "/uploads/88a6ad7177014d61_layout.webp",
+    "realImageUrl": "/uploads/88a6ad7177014d61_source.webp"
+  },
+  "cmo5zc7w00004sc3tns132lpx": {
+    "scale": 1.45,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "quiltStrength": "medium",
+    "tileImageUrl": "/uploads/3050c072dcf42f14_tile.webp",
+    "layoutImageUrl": "/uploads/3050c072dcf42f14_layout.webp",
+    "realImageUrl": "/uploads/3050c072dcf42f14_source.webp"
+  },
+  "cmo9wnjec000a4o6c6rmocixp": {
+    "scale": 1.45,
+    "offsetX": 0,
+    "offsetY": 0,
+    "rotationDeg": 0,
+    "tileMode": "tile",
+    "quiltStrength": "medium",
+    "tileImageUrl": "/uploads/d9d0d82c805b010a_tile.webp",
+    "layoutImageUrl": "/uploads/d9d0d82c805b010a_layout.webp",
+    "realImageUrl": "/uploads/d9d0d82c805b010a_source.webp"
+  }
+}

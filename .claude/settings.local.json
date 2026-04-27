@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(npm run *)",
+      "Bash(npx prisma *)",
+      "Bash(cmd //c \"tasklist | findstr node\")",
+      "Bash(cmd //c \"taskkill /IM node.exe /F\")",
+      "Bash(openssl rand *)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\gfh29\\OneDrive\\桌面\\123456\\prisma"
+    ]
+  }
+}

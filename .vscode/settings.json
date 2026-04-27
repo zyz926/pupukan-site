@@ -1,0 +1,11 @@
+{
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  "terminal.integrated.defaultProfile.windows": "PowerShell-ProjectRoot",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell-ProjectRoot": {
+      "source": "PowerShell",
+      "icon": "terminal-powershell",
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}
