@@ -33,6 +33,32 @@ async function requireAdmin() {
   }
 }
 
+export async function ensureDefaultProductAction() {
+  await requireAdmin();
+
+  const existing = await prisma.product.findFirst({
+    where: { slug: "quilt-bed-cover" },
+    select: { id: true },
+  });
+  if (existing) {
+    redirect(`/admin/patterns?err=${encodeURIComponent("默认商品已存在，可直接选择")}`);
+  }
+
+  await prisma.product.create({
+    data: {
+      name: "绗缝床盖（默认商品）",
+      slug: "quilt-bed-cover",
+      description: "用于花型预览生成的默认商品。",
+      basePriceCents: 129900,
+      published: true,
+    },
+  });
+
+  revalidatePath("/");
+  revalidatePath("/admin/patterns");
+  redirect(`/admin/patterns?err=${encodeURIComponent("已创建默认商品，请重新生成预览")}`);
+}
+
 export async function uploadPatternAction(formData: FormData) {
   await requireAdmin();
 

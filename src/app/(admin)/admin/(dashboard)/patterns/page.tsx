@@ -7,6 +7,7 @@ import {
   auditPatternAssetsAction,
   uploadPatternAction,
   deletePatternFormAction,
+  ensureDefaultProductAction,
 } from "@/app/actions/admin";
 
 export default async function AdminPatternsPage({
@@ -60,6 +61,19 @@ export default async function AdminPatternsPage({
         <h2 className="text-sm font-semibold text-zinc-800">
           第一步：上传实拍图并生成预览
         </h2>
+        {products.length === 0 ? (
+          <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+            <p>当前没有可选商品，无法生成花型预览。</p>
+            <form action={ensureDefaultProductAction} className="mt-2">
+              <button
+                type="submit"
+                className="rounded border border-amber-300 bg-white px-2 py-1 text-xs text-amber-900 hover:bg-amber-100"
+              >
+                一键创建默认商品
+              </button>
+            </form>
+          </div>
+        ) : null}
         <PhotoGenerateCropForm
           products={products.map((p) => ({ id: p.id, name: p.name }))}
           defaultProductId={defaultProductId}
