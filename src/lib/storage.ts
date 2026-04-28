@@ -543,6 +543,10 @@ export async function generatePatternAssetsFromPhoto(
 
 export async function uploadUrlExists(url?: string | null) {
   if (!url) return false;
+  // 外部可访问链接（CDN/对象存储公网域名）默认视为可用，避免阻断展示链路。
+  if (url.startsWith("http://") || url.startsWith("https://")) {
+    return true;
+  }
   const key = urlToStorageKey(url);
   const client = getS3Client();
   const cfg = getStorageConfig();

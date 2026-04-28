@@ -76,3 +76,15 @@ npm run build:prod:check
 - `.env.example`：环境变量模板
 - `.gitignore`：忽略真实密钥并保留模板文件
 - `next.config.ts`：压缩、缓存头、图片格式和 CDN 前缀配置
+
+## 生产部署（宝塔）
+
+如果你使用云服务器 + 宝塔，请直接看：
+
+- `docs/baota-deploy.md`
+
+配套文件：
+
+- `ecosystem.config.cjs`：PM2 启动配置
+- `scripts/deploy-baota.sh`：服务器一键更新脚本
+- `deploy/nginx/pupukan.com.conf`：Nginx 反代模板

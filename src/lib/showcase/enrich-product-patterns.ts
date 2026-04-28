@@ -12,6 +12,7 @@ export type ProductForShowcase = {
     name: string;
     imageUrl: string;
     thumbUrl: string | null;
+    realImageUrl: string | null;
   }[];
   skus: {
     id: string;
@@ -31,6 +32,7 @@ export async function enrichPatternsForShowcase(
       name: p.name,
       imageUrl: p.imageUrl,
       thumbUrl: p.thumbUrl ?? p.imageUrl,
+      realImageUrl: p.realImageUrl ?? "",
       skuId: sku?.id ?? "",
       priceCents: sku?.priceCents ?? product.basePriceCents,
       stock: sku?.stock ?? 0,
@@ -45,8 +47,9 @@ export async function enrichPatternsForShowcase(
       const safeThumb = (await uploadUrlExists(p.thumbUrl))
         ? p.thumbUrl
         : safeImage;
-      const safeReal = (await uploadUrlExists(meta?.realImageUrl))
-        ? meta?.realImageUrl ?? ""
+      const realCandidate = meta?.realImageUrl ?? p.realImageUrl ?? "";
+      const safeReal = (await uploadUrlExists(realCandidate))
+        ? realCandidate ?? ""
         : "";
       const tileUrl = meta?.tileImageUrl ?? null;
       const layoutUrl = meta?.layoutImageUrl ?? null;

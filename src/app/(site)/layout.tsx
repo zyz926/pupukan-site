@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
+import { SiteBeianFooter } from "@/components/site-beian-footer";
 import { PageViewReporter } from "@/components/page-view-reporter";
 import { WechatShareBridge } from "@/components/wechat/WechatShareBridge";
 import { WechatWebViewEnhancer } from "@/components/wechat/WechatWebViewEnhancer";
@@ -17,6 +18,7 @@ export default function SiteLayout({
       <SiteHeader />
       <PageViewReporter />
       {children}
+      <SiteBeianFooter />
     </>
   );
 }

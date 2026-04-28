@@ -29,7 +29,22 @@ export type ShowcasePattern = {
 export const COVER_NONE_PATTERN_ID = "__cover_none__";
 const WHITE_ART_DATA_URI =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/xcAAusB9WlY5TQAAAAASUVORK5CYII=";
-const MAX_PRELOAD_TEXTURES = 6;
+const MAX_PRELOAD_TEXTURES = 3;
+
+function pickTexturePreloadCount() {
+  if (typeof navigator === "undefined") return MAX_PRELOAD_TEXTURES;
+  const connection = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
+  if (connection?.saveData) return 1;
+  if (connection?.effectiveType === "2g" || connection?.effectiveType === "slow-2g") {
+    return 1;
+  }
+  if (connection?.effectiveType === "3g") return 2;
+  return MAX_PRELOAD_TEXTURES;
+}
 const BedSceneCanvas = dynamic(
   () => import("@/components/bed-scene/BedSceneContent").then((m) => m.BedSceneCanvas),
   {
@@ -88,6 +103,7 @@ export function QuiltShopClient({
   const [laidOn, setLaidOn] = useState(true);
   const [forceHideCover, setForceHideCover] = useState(false);
   const [showRealPhotoViewer, setShowRealPhotoViewer] = useState(false);
+  const [sceneActive, setSceneActive] = useState(false);
   const layAnimTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const coverShowTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -130,21 +146,51 @@ export function QuiltShopClient({
   );
 
   useEffect(() => {
+    // 首屏先显示静态图，浏览器空闲后再加载 3D，避免初始主线程卡顿。
+    const activate = () => setSceneActive(true);
+    if (typeof window === "undefined") return;
+    const idle = (
+      window as Window & {
+        requestIdleCallback?: (
+          cb: IdleRequestCallback,
+          options?: IdleRequestOptions,
+        ) => number;
+        cancelIdleCallback?: (id: number) => void;
+      }
+    ).requestIdleCallback;
+    const cancelIdle = (
+      window as Window & {
+        cancelIdleCallback?: (id: number) => void;
+      }
+    ).cancelIdleCallback;
+    if (idle) {
+      const idleId = idle(() => activate(), { timeout: 1200 });
+      return () => {
+        if (cancelIdle) cancelIdle(idleId);
+      };
+    }
+    const timerId = window.setTimeout(activate, 600);
+    return () => window.clearTimeout(timerId);
+  }, []);
+
+  useEffect(() => {
+    if (!sceneActive) return;
     const urls: string[] = [];
+    const preloadLimit = pickTexturePreloadCount();
     const start = Math.max(0, patternIndex - 1);
-    const nearby = coverChoices.slice(start, start + 3);
-    const fallback = coverChoices.slice(0, MAX_PRELOAD_TEXTURES);
+    const nearby = coverChoices.slice(start, start + 2);
+    const fallback = coverChoices.slice(0, preloadLimit);
     const preloadTargets = [...nearby, ...fallback];
     for (const p of preloadTargets) {
-      if (urls.length >= MAX_PRELOAD_TEXTURES) break;
+      if (urls.length >= preloadLimit) break;
       if (p.imageUrl) urls.push(p.imageUrl);
-      if (urls.length >= MAX_PRELOAD_TEXTURES) break;
+      if (urls.length >= preloadLimit) break;
       if (p.tileImageUrl) urls.push(p.tileImageUrl);
-      if (urls.length >= MAX_PRELOAD_TEXTURES) break;
+      if (urls.length >= preloadLimit) break;
       if (p.layoutImageUrl) urls.push(p.layoutImageUrl);
     }
     preloadPatternTextureUrls(urls);
-  }, [coverChoices, patternIndex]);
+  }, [coverChoices, patternIndex, sceneActive]);
 
   useEffect(() => {
     return () => {
@@ -176,6 +222,8 @@ export function QuiltShopClient({
     current.id === COVER_NONE_PATTERN_ID
       ? WHITE_ART_DATA_URI
       : current.realImageUrl || "";
+  const previewImageSrc = current.thumbUrl || current.imageUrl || "";
+  const canOpen3D = Boolean(textureSrc);
 
   const patternChipGrid = (
     <div className="flex flex-wrap items-center justify-center gap-3">
@@ -247,22 +295,45 @@ export function QuiltShopClient({
   if (storefrontVariant === "home") {
     return (
       <div className="flex w-full flex-col gap-5 sm:gap-6">
-        <div className="h-[min(55vh,420px)] w-full overflow-hidden rounded-2xl border border-stone-200/80 bg-stone-100/50 shadow-inner ring-1 ring-black/[0.03]">
-          <BedSceneCanvas
-            textureSrc={textureSrc}
-            patternScale={patternScale}
-            patternOffsetX={patternOffsetX}
-            patternOffsetY={patternOffsetY}
-            patternRotationDeg={patternRotationDeg}
-            patternMode={patternMode}
-            quiltStrength={quiltStrength}
-            laidOn={laidOn}
-            showCover={showCover}
-            wallArtImageSrc={wallArtImageSrc}
-            physicsResetKey={current.id}
-            enableAmbientDecor
-            environmentPreset="cozyRich"
-          />
+        <div className="relative h-[min(55vh,420px)] w-full overflow-hidden rounded-2xl border border-stone-200/80 bg-stone-100/50 shadow-inner ring-1 ring-black/[0.03]">
+          {sceneActive ? (
+            <BedSceneCanvas
+              textureSrc={textureSrc}
+              patternScale={patternScale}
+              patternOffsetX={patternOffsetX}
+              patternOffsetY={patternOffsetY}
+              patternRotationDeg={patternRotationDeg}
+              patternMode={patternMode}
+              quiltStrength={quiltStrength}
+              laidOn={laidOn}
+              showCover={showCover}
+              wallArtImageSrc={wallArtImageSrc}
+              physicsResetKey={current.id}
+              enableAmbientDecor
+              environmentPreset="cozyRich"
+            />
+          ) : (
+            <div className="relative flex h-full w-full items-center justify-center bg-stone-100">
+              {previewImageSrc ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={previewImageSrc}
+                  alt={`${current.name} 预览图`}
+                  className="h-full w-full object-cover opacity-85"
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : null}
+              <button
+                type="button"
+                disabled={!canOpen3D}
+                onClick={() => setSceneActive(true)}
+                className="absolute rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                进入3D预览
+              </button>
+            </div>
+          )}
         </div>
 
         <p className="rounded-xl border border-stone-100 bg-stone-50/80 px-4 py-3 text-center text-sm text-stone-600 shadow-sm">
@@ -301,22 +372,45 @@ export function QuiltShopClient({
   return (
     <div className="flex w-full flex-col gap-5 sm:gap-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6">
-        <div className="min-h-[min(55vh,420px)] w-full min-w-0 flex-1 overflow-hidden rounded-2xl border border-stone-200/80 bg-stone-100/50 shadow-inner ring-1 ring-black/[0.03]">
-          <BedSceneCanvas
-            textureSrc={textureSrc}
-            patternScale={patternScale}
-            patternOffsetX={patternOffsetX}
-            patternOffsetY={patternOffsetY}
-            patternRotationDeg={patternRotationDeg}
-            patternMode={patternMode}
-            quiltStrength={quiltStrength}
-            laidOn={laidOn}
-            showCover={showCover}
-            wallArtImageSrc={wallArtImageSrc}
-            physicsResetKey={current.id}
-            enableAmbientDecor
-            environmentPreset="cozyRich"
-          />
+        <div className="relative min-h-[min(55vh,420px)] w-full min-w-0 flex-1 overflow-hidden rounded-2xl border border-stone-200/80 bg-stone-100/50 shadow-inner ring-1 ring-black/[0.03]">
+          {sceneActive ? (
+            <BedSceneCanvas
+              textureSrc={textureSrc}
+              patternScale={patternScale}
+              patternOffsetX={patternOffsetX}
+              patternOffsetY={patternOffsetY}
+              patternRotationDeg={patternRotationDeg}
+              patternMode={patternMode}
+              quiltStrength={quiltStrength}
+              laidOn={laidOn}
+              showCover={showCover}
+              wallArtImageSrc={wallArtImageSrc}
+              physicsResetKey={current.id}
+              enableAmbientDecor
+              environmentPreset="cozyRich"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center bg-stone-100">
+              {previewImageSrc ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={previewImageSrc}
+                  alt={`${current.name} 预览图`}
+                  className="h-full w-full object-cover opacity-85"
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : null}
+              <button
+                type="button"
+                disabled={!canOpen3D}
+                onClick={() => setSceneActive(true)}
+                className="absolute rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                进入3D预览
+              </button>
+            </div>
+          )}
         </div>
 
         <aside className="flex w-full shrink-0 flex-col gap-3 rounded-2xl border border-stone-200/80 bg-gradient-to-b from-white to-stone-50/90 p-4 shadow-sm lg:max-w-[280px] lg:pt-5">

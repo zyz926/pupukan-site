@@ -4,13 +4,26 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  const passwordHash = await bcrypt.hash("gfh2964235528", 10);
+  const adminEmail = (process.env.SEED_ADMIN_EMAIL ?? "zyzgfh").trim();
+  const adminPassword = (process.env.SEED_ADMIN_PASSWORD ?? "").trim();
+
+  if (process.env.NODE_ENV === "production" && !adminPassword) {
+    throw new Error(
+      "Production seed requires SEED_ADMIN_PASSWORD; refusing to use default admin password.",
+    );
+  }
+
+  const safeDefaultPassword = "ChangeMe-Local-Only-Admin-Password";
+  const passwordHash = await bcrypt.hash(
+    adminPassword || safeDefaultPassword,
+    10,
+  );
 
   await prisma.user.upsert({
-    where: { email: "zyzgfh" },
+    where: { email: adminEmail },
     update: { passwordHash, role: "ADMIN", name: "管理员" },
     create: {
-      email: "zyzgfh",
+      email: adminEmail,
       passwordHash,
       name: "管理员",
       role: "ADMIN",
@@ -76,7 +89,9 @@ async function main() {
     });
   }
 
-  console.log("Seed OK: 后台账号 zyzgfh（密码见 seed 文件，勿提交到公开仓库）");
+  console.log(
+    `Seed OK: 后台账号 ${adminEmail}（密码来自 SEED_ADMIN_PASSWORD；本地未设置时使用仅限开发默认密码）`,
+  );
 }
 
 main()

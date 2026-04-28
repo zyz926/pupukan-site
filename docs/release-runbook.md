@@ -10,6 +10,13 @@ npm run env:check:vercel
 
 If env check fails, fill missing values in Vercel Project Settings first.
 
+Security preflight before production:
+
+- Set a strong `AUTH_SECRET` (do not reuse local development secret).
+- Set `ADMIN_PATH` and `NEXT_PUBLIC_ADMIN_PATH` to a non-default path (avoid `/admin`).
+- Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` to non-default credentials.
+- Ensure no default/local credentials remain in production env.
+
 ## 2) Preview deployment
 
 1. Push branch to remote.
@@ -27,6 +34,8 @@ If env check fails, fill missing values in Vercel Project Settings first.
   - `npm run build:vercel`
   - `prisma migrate deploy`
   - `next build`
+- Initialize or rotate admin account credentials as needed:
+  - `npm run db:seed`
 
 ## 4) Rollback
 
@@ -38,6 +47,7 @@ If env check fails, fill missing values in Vercel Project Settings first.
 
 - 5xx rate and function failures
 - Login success rate
+- Admin login failures (watch for brute-force patterns)
 - Upload success rate
 - Median response time of `/api/*`
 - Mobile interaction smoothness on homepage
